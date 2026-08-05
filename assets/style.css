@@ -1,0 +1,270 @@
+/* 경기대학교 측량연구실 — 공용 스타일시트
+   레퍼런스: siit.kaist.ac.kr(플랫·타이포 중심) + water.kyonggi.ac.kr(얇은 헤더·좁은 본문)
+   외부 CDN/웹폰트 없음: system 폰트 + inline data-URI SVG만 사용 */
+
+:root{
+  --sans:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --serif:Georgia, 'Times New Roman', serif;   /* 라틴 전용 — 한글은 바탕체 폴백을 피한다 */
+  --ink:#111827;
+  --ink-soft:#374151;
+  --muted:#6b7280;
+  --faint:#9ca3af;
+  --line:#e8eaed;
+  --line-mid:#d6dade;
+  --accent:#123a5e;
+  --band:#0e1f33;
+  --bg:#ffffff;
+}
+*{box-sizing:border-box;}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+body{
+  margin:0;font-family:var(--sans);font-size:16px;color:var(--ink);
+  background:var(--bg);line-height:1.7;
+}
+img,svg{max-width:100%;}
+h1,h2,h3{color:var(--ink);letter-spacing:-.011em;}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(18,58,94,.25);transition:border-color .15s;}
+a:hover{border-bottom-color:currentColor;}
+
+/* ── Header ───────────────────────────────── */
+.site-header{border-bottom:1px solid var(--line);background:#fff;position:relative;}
+.header-inner{max-width:1120px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;position:relative;}
+.brand{display:flex;flex-direction:column;line-height:1.25;border-bottom:none;}
+.brand:hover{border-bottom:none;}
+.brand-kr{font-weight:700;font-size:1rem;color:var(--ink);letter-spacing:-.015em;}
+.brand-en{font-size:.6rem;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;margin-top:4px;font-weight:500;}
+
+nav.site-nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;}
+nav.site-nav a{
+  display:block;padding:6px 12px;font-size:.83rem;color:var(--ink-soft);
+  border-bottom:1px solid transparent;white-space:nowrap;letter-spacing:.005em;
+}
+nav.site-nav a.active{color:var(--ink);border-bottom-color:var(--ink);font-weight:600;}
+nav.site-nav a:hover{color:var(--ink);border-bottom-color:var(--line-mid);}
+
+.nav-toggle-input{display:none;}
+.nav-toggle-label{display:none;flex-direction:column;justify-content:center;gap:5px;width:30px;height:30px;cursor:pointer;}
+.nav-toggle-label span{display:block;height:1.5px;background:var(--ink);}
+
+@media (max-width:900px){
+  .header-inner{padding:16px 22px;}
+  .nav-toggle-label{display:flex;}
+  nav.site-nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .22s ease;z-index:50;}
+  nav.site-nav ul{flex-direction:column;padding:4px 22px 12px;gap:0;}
+  nav.site-nav a{padding:12px 0;border-bottom:1px solid var(--line);}
+  .nav-toggle-input:checked ~ nav.site-nav{max-height:460px;}
+}
+
+/* ── Hero (index만 밴드, 하위 페이지는 텍스트 헤더) ── */
+.hero-lg{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  text-align:center;color:#fff;min-height:340px;padding:72px 24px;
+  background-color:var(--band);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201200%20340'%3E%3Cg%20fill='none'%20stroke='%23ffffff'%20stroke-width='1'%3E%3Cpath%20d='M0,86%20C180,52%20330,120%20520,92%20C700,66%20880,116%201060,88%20C1130,77%201200,88%201200,88'%20stroke-opacity='.13'/%3E%3Cpath%20d='M0,140%20C190,104%20340,176%20540,146%20C720,120%20900,168%201080,142%20C1140,133%201200,142%201200,142'%20stroke-opacity='.10'/%3E%3Cpath%20d='M0,196%20C200,158%20350,232%20560,200%20C740,173%20910,222%201090,196%20C1150,187%201200,196%201200,196'%20stroke-opacity='.075'/%3E%3Cpath%20d='M0,252%20C210,214%20360,286%20575,254%20C755,228%20925,276%201105,251%20C1160,243%201200,251%201200,251'%20stroke-opacity='.055'/%3E%3Cpath%20d='M0,32%20C170,2%20320,64%20505,38%20C690,12%20870,60%201055,34%20C1130,24%201200,34%201200,34'%20stroke-opacity='.08'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.hero-lg .hero-inner{max-width:720px;}
+.hero-lg .hero-en{
+  font-family:var(--serif);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(255,255,255,.62);margin:0 0 18px;font-weight:400;
+}
+.hero-lg .hero-kr{
+  font-size:2rem;font-weight:600;letter-spacing:-.02em;margin:0;color:#fff;line-height:1.4;
+}
+
+/* 하위 페이지: 밴드 없이 본문 폭 텍스트 헤더 */
+.hero-sm{
+  display:block;background:none;color:inherit;text-align:left;
+  max-width:900px;margin:0 auto;padding:56px 32px 0;
+}
+.hero-sm .hero-inner{padding:0;}
+.hero-sm .hero-en{
+  font-family:var(--serif);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 8px;font-weight:400;
+}
+.hero-sm .hero-kr{
+  font-size:1.6rem;font-weight:600;letter-spacing:-.022em;margin:0;color:var(--ink);
+}
+.hero-sm + main .content{padding-top:34px;}
+
+@media(max-width:640px){
+  .hero-lg{min-height:260px;padding:56px 22px;}
+  .hero-lg .hero-kr{font-size:1.5rem;}
+  .hero-sm{padding:40px 22px 0;}
+  .hero-sm .hero-kr{font-size:1.32rem;}
+}
+
+/* ── Layout ───────────────────────────────── */
+.content{max-width:900px;margin:0 auto;padding:60px 32px 88px;}
+.content.narrow{max-width:760px;}
+.page-section{margin-bottom:64px;}
+.page-section:last-child{margin-bottom:0;}
+.lead-text{font-size:1rem;color:var(--ink-soft);max-width:720px;margin:0 0 8px;line-height:1.8;}
+h2.section-title{font-size:1.3rem;font-weight:600;margin:0 0 10px;}
+h3.subhead{
+  font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);
+  margin:0 0 22px;padding-bottom:10px;border-bottom:1px solid var(--line-mid);
+}
+.page-section > h3.subhead:first-child{margin-top:0;}
+p.section-desc{color:var(--muted);margin:0 0 28px;font-size:.92rem;}
+
+@media(max-width:640px){ .content{padding:40px 22px 64px;} }
+
+/* ── Cards / grid ─────────────────────────── */
+.card{border:1px solid var(--line);border-radius:3px;padding:22px 24px;background:#fff;}
+.grid{display:grid;gap:18px;}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:860px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+/* ── Stats (index) ────────────────────────── */
+.stat-card{text-align:left;border:none;border-top:1px solid var(--ink);border-radius:0;padding:14px 0 0;}
+.stat-num{font-size:1.5rem;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.2;}
+.stat-label{font-size:.76rem;color:var(--muted);margin-top:5px;letter-spacing:.01em;}
+
+/* ── Home: 관심분야 · News ────────────────── */
+.interest-list{list-style:none;margin:0;padding:0;}
+.interest-list li{
+  padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem;color:var(--muted);line-height:1.7;
+}
+.interest-list li:first-child{border-top:1px solid var(--line);}
+.interest-list b{color:var(--ink);font-weight:600;margin-right:2px;}
+
+.news-list{list-style:none;margin:0;padding:0;}
+.news-list li{
+  position:relative;padding:11px 0 11px 78px;border-bottom:1px solid var(--line);
+  font-size:.89rem;color:var(--ink-soft);line-height:1.7;
+}
+.news-list li:first-child{border-top:1px solid var(--line);}
+.news-date{
+  position:absolute;left:0;top:12px;font-size:.76rem;color:var(--faint);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;
+}
+@media(max-width:520px){
+  .news-list li{padding-left:0;padding-top:26px;}
+  .news-date{top:8px;}
+}
+.news-list em{font-style:italic;color:var(--muted);}
+.more-link{margin:18px 0 0;font-size:.83rem;}
+.more-link a{border-bottom:none;color:var(--muted);}
+.more-link a:hover{color:var(--ink);}
+
+/* ── Research: 카테고리 목록 ──────────────── */
+.category-block{margin-bottom:40px;}
+.category-block:last-child{margin-bottom:0;}
+.category-title{font-size:1.02rem;font-weight:600;margin:0 0 4px;letter-spacing:-.015em;}
+.category-list{list-style:none;margin:0;padding:0;}
+.category-list li{
+  display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;
+}
+.category-list li:first-child{border-top:1px solid var(--line-mid);}
+.cat-item-name{font-size:.94rem;color:var(--ink-soft);}
+.cat-item-note{display:block;font-size:.76rem;color:var(--faint);margin-top:4px;}
+.category-list .badge{margin-bottom:0;flex-shrink:0;}
+
+/* 연구분야 카드(잔존 사용 대비) */
+.area-card{display:flex;flex-direction:column;gap:10px;}
+.area-icon{display:none;}
+.area-card h3{margin:0;font-size:.98rem;font-weight:600;}
+.area-card p{margin:0;font-size:.88rem;color:var(--muted);}
+.area-status{margin:2px 0 0;font-size:.74rem;font-weight:600;color:var(--muted);}
+.area-status.ongoing{color:var(--accent);}
+
+/* ── Badges (무채색 아웃라인) ─────────────── */
+.badge{
+  display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.03em;
+  padding:2px 9px;border-radius:2px;margin-bottom:10px;
+  border:1px solid var(--line-mid);background:#fff;color:var(--muted);
+}
+.badge.ongoing{color:var(--accent);border-color:#c3d3e2;}
+.badge.done{color:var(--faint);}
+.badge.registered{color:#15603a;border-color:#c2ddcd;}
+.badge.filed{color:var(--accent);border-color:#c3d3e2;}
+
+/* ── Projects ─────────────────────────────── */
+.proj-card h3{margin:0 0 8px;font-size:.97rem;font-weight:600;}
+.proj-card p{margin:0;font-size:.87rem;color:var(--muted);}
+.gov-card{border:none;border-left:2px solid var(--ink);border-radius:0;padding:4px 0 4px 22px;}
+.gov-card dl{display:grid;grid-template-columns:78px 1fr;gap:7px 18px;font-size:.9rem;margin:14px 0 0;}
+.gov-card dt{color:var(--faint);font-weight:500;}
+.gov-card dd{margin:0;color:var(--ink-soft);}
+.report-list{list-style:none;margin:0;padding:0;}
+.report-list li{border-bottom:1px solid var(--line);padding:14px 0;}
+.report-list li:first-child{border-top:1px solid var(--line-mid);}
+.report-list b{display:block;margin-bottom:4px;font-size:.94rem;font-weight:600;}
+.report-list span{font-size:.85rem;color:var(--muted);}
+
+/* ── Filter bar ───────────────────────────── */
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;}
+.filter-bar button{
+  background:#fff;border:1px solid var(--line-mid);color:var(--ink-soft);
+  padding:5px 14px;border-radius:2px;font-size:.8rem;cursor:pointer;font-family:inherit;
+  transition:border-color .15s,background .15s;
+}
+.filter-bar button:hover{border-color:var(--ink);}
+.filter-bar button.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+.list-count{font-size:.82rem;color:var(--faint);margin:0 0 20px;}
+
+/* ── Publications (번호 인용목록) ─────────── */
+.cite-list{list-style:none;margin:0;padding:0;}
+.cite-item{
+  margin-bottom:14px;font-size:.9rem;line-height:1.7;color:var(--ink-soft);
+  padding-left:2.5em;text-indent:-2.5em;
+}
+.cite-item:last-child{margin-bottom:0;}
+.cite-num{font-weight:600;color:var(--ink);margin-right:3px;font-variant-numeric:tabular-nums;}
+.cite-item em{font-style:italic;color:var(--muted);}
+.cite-item a{word-break:break-all;}
+
+/* ── Patents ──────────────────────────────── */
+.patent-card h3{margin:0 0 8px;font-size:.94rem;font-weight:600;line-height:1.55;}
+.patent-card p{margin:0;font-size:.87rem;color:var(--muted);}
+.patent-card .num{display:block;margin-top:9px;font-size:.78rem;color:var(--faint);}
+
+/* ── People ───────────────────────────────── */
+.avatar{display:none;}
+.prof-card{display:block;border:none;border-left:2px solid var(--ink);border-radius:0;padding:2px 0 2px 22px;}
+.prof-card h3{font-size:1.1rem;font-weight:600;margin:0 0 5px;}
+.member-card{display:flex;flex-direction:column;gap:6px;border:none;border-radius:0;padding:16px 0;border-top:1px solid var(--line);}
+.member-card h3{margin:0;font-size:.97rem;font-weight:600;}
+.member-role{font-size:.79rem;color:var(--muted);font-weight:600;letter-spacing:.01em;}
+.member-card p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.65;}
+.member-links{margin-top:2px !important;}
+.member-links a{font-size:.8rem;margin-right:14px;}
+
+/* ── Tables ───────────────────────────────── */
+.table-wrap{overflow-x:auto;}
+table.grad-table,table.proj-table{width:100%;border-collapse:collapse;font-size:.875rem;}
+table.grad-table th,table.grad-table td,
+table.proj-table th,table.proj-table td{
+  text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;
+}
+table.grad-table th,table.proj-table th{
+  font-size:.72rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--line-mid);white-space:nowrap;padding-top:0;
+}
+table.grad-table td{color:var(--ink-soft);}
+table.proj-table td{color:var(--ink-soft);}
+table.proj-table td:nth-child(3){white-space:nowrap;color:var(--faint);font-variant-numeric:tabular-nums;}
+table.grad-table td:first-child{color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.deg-badge{display:inline-block;font-size:.68rem;font-weight:600;padding:1px 8px;border-radius:2px;white-space:nowrap;border:1px solid var(--line-mid);color:var(--muted);background:#fff;}
+.deg-badge.phd{color:var(--accent);border-color:#c3d3e2;}
+
+/* ── Facilities ───────────────────────────── */
+.fac-card h3{margin:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);}
+.fac-card{border:none;border-top:1px solid var(--line-mid);border-radius:0;padding:16px 0 0;}
+.fac-card ul{margin:0;padding:0;list-style:none;font-size:.87rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:7px;}
+
+/* ── Contact ──────────────────────────────── */
+.contact-card{display:block;border:none;border-left:2px solid var(--ink);border-radius:0;padding:2px 0 2px 22px;}
+.contact-badge{display:none;}
+.contact-info dl{display:grid;grid-template-columns:auto 1fr;gap:9px 22px;font-size:.92rem;margin:0;}
+.contact-info dt{color:var(--faint);font-weight:500;}
+.contact-info dd{margin:0;color:var(--ink-soft);}
+
+/* ── Footer ───────────────────────────────── */
+.site-footer{border-top:1px solid var(--line);padding:30px 32px;text-align:center;color:var(--faint);font-size:.78rem;letter-spacing:.01em;}
+.site-footer p{margin:0;}
