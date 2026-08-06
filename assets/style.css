@@ -268,3 +268,11 @@ table.grad-table td:first-child{color:var(--faint);font-variant-numeric:tabular-
 /* ── Footer ───────────────────────────────── */
 .site-footer{border-top:1px solid var(--line);padding:30px 32px;text-align:center;color:var(--faint);font-size:.78rem;letter-spacing:.01em;}
 .site-footer p{margin:0;}
+
+/* ---- Embedded mode (?embed=1) ------------------------------------------
+   Used when the page is framed inside an external site that supplies its own
+   navigation, so the header, hero band and footer would otherwise duplicate it. */
+.embedded .site-header,
+.embedded .hero,
+.embedded .site-footer{display:none;}
+.embedded main{padding-top:8px;}
