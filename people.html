@@ -134,18 +134,7 @@
 
     <section class="page-section">
       <h3 class="subhead">Alumni</h3>
-      <div class="grid grid-3">
-        <div class="card member-card">
-          <h3>Yoo-Mi Moon</h3>
-          <p class="member-role">Alumna · Ph.D. in Civil Engineering (2026.08)</p>
-          <p>Visiting Professor, Department of Construction Safety, Kyonggi University · Research: construction site safety management, risk assessment, smart safety platforms</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="page-section">
-      <h3 class="subhead">Alumni Theses</h3>
-      <p class="lead-text" style="margin-bottom:26px;">Graduate theses advised by Prof. Byoungkil Lee at Kyonggi University, grouped by field.</p>
+      <p class="lead-text" style="margin-bottom:26px;">Graduates who completed their theses under Prof. Byoungkil Lee at Kyonggi University, grouped by field.</p>
 
       <div class="grad-group">
         <h4 class="grad-group-title">Civil Engineering <span class="grad-count" id="countCe"></span></h4>
@@ -188,6 +177,7 @@
 <script>
 var gradData = [
   // Civil Engineering
+  {n:"Yoo-Mi Moon", d:"phd", dept:"ce", y:2026, t:"—", note:"Visiting Professor, Department of Construction Safety, Kyonggi University"},
   {n:"Jeongseok Park", d:"msc", dept:"ce", y:2026, t:"Verification of Underground Safety Assessment Compared with Urban Borehole and In-Situ Test Results"},
   {n:"Uijong Lee", d:"msc", dept:"ce", y:2026, t:"Performance Evaluation of a Triple-Watertight Joint Method for Utility Tunnels"},
   {n:"Seungjin Jeong", d:"msc", dept:"ce", y:2025, t:"Proposal of an Optimal Path Loss Exponent for Improving Wi-Fi-Based Indoor Positioning Accuracy"},
@@ -254,8 +244,9 @@ var gradData = [
     if (tbody) {
       tbody.innerHTML = rows.map(function(x){
         var deg = x.d === 'phd' ? {cls:'phd', text:'Ph.D.'} : {cls:'msc', text:'M.S.'};
+        var note = x.note ? '<span class="grad-note">' + x.note + '</span>' : '';
         return '<tr><td>' + x.y + '</td><td>' + x.n +
-               '</td><td><span class="deg-badge ' + deg.cls + '">' + deg.text + '</span></td><td>' + x.t + '</td></tr>';
+               '</td><td><span class="deg-badge ' + deg.cls + '">' + deg.text + '</span></td><td>' + x.t + note + '</td></tr>';
       }).join('');
     }
     var cnt = document.getElementById(g.count);

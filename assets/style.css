@@ -289,3 +289,4 @@ table.grad-table td:first-child{color:var(--faint);font-variant-numeric:tabular-
 }
 .grad-count::before{content:"(";}
 .grad-count::after{content:")";}
+.grad-note{display:block;margin-top:4px;font-size:.86rem;color:var(--muted);}
