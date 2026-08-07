@@ -144,18 +144,37 @@
     </section>
 
     <section class="page-section">
-      <h3 class="subhead">Theses</h3>
-      <p class="lead-text" style="margin-bottom:18px;">Graduate theses advised by Prof. Byoungkil Lee in the Departments of Civil Engineering and Construction Safety, Kyonggi University.</p>
-      <div class="filter-bar" id="gradFilterBar">
-        <button class="active" data-filter="all" data-label="All">All</button>
-        <button data-filter="ce" data-label="Civil Engineering">Civil Engineering</button>
-        <button data-filter="cs" data-label="Construction Safety">Construction Safety</button>
+      <h3 class="subhead">Alumni Theses</h3>
+      <p class="lead-text" style="margin-bottom:26px;">Graduate theses advised by Prof. Byoungkil Lee at Kyonggi University, grouped by field.</p>
+
+      <div class="grad-group">
+        <h4 class="grad-group-title">Civil Engineering <span class="grad-count" id="countCe"></span></h4>
+        <div class="table-wrap">
+          <table class="grad-table">
+            <thead><tr><th>Year</th><th>Name</th><th>Degree</th><th>Thesis Title</th></tr></thead>
+            <tbody id="bodyCe"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="table-wrap">
-        <table class="grad-table">
-          <thead><tr><th>Year</th><th>Name</th><th>Degree</th><th>Department</th><th>Thesis Title</th></tr></thead>
-          <tbody id="gradTableBody"></tbody>
-        </table>
+
+      <div class="grad-group">
+        <h4 class="grad-group-title">Construction Safety <span class="grad-count" id="countCs"></span></h4>
+        <div class="table-wrap">
+          <table class="grad-table">
+            <thead><tr><th>Year</th><th>Name</th><th>Degree</th><th>Thesis Title</th></tr></thead>
+            <tbody id="bodyCs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grad-group">
+        <h4 class="grad-group-title">Geoinformation Engineering <span class="grad-count" id="countGi"></span></h4>
+        <div class="table-wrap">
+          <table class="grad-table">
+            <thead><tr><th>Year</th><th>Name</th><th>Degree</th><th>Thesis Title</th></tr></thead>
+            <tbody id="bodyGi"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -168,56 +187,80 @@
 
 <script>
 var gradData = [
-  {n:"Suchan Oh", d:"phd", dept:"cs", y:2026, t:"Design and Empirical Effectiveness Analysis of the Safety Supervisor System: Focusing on the Integration of Titles and Duties of Construction Managers"},
-  {n:"Changnam Lee", d:"phd", dept:"cs", y:2025, t:"A Study on Promoting Construction Site Safety Management Using Smart Equipment (Drones and AIoT)"},
+  // Civil Engineering
+  {n:"Jeongseok Park", d:"msc", dept:"ce", y:2026, t:"Verification of Underground Safety Assessment Compared with Urban Borehole and In-Situ Test Results"},
+  {n:"Uijong Lee", d:"msc", dept:"ce", y:2026, t:"Performance Evaluation of a Triple-Watertight Joint Method for Utility Tunnels"},
   {n:"Seungjin Jeong", d:"msc", dept:"ce", y:2025, t:"Proposal of an Optimal Path Loss Exponent for Improving Wi-Fi-Based Indoor Positioning Accuracy"},
   {n:"Akrim Gu", d:"msc", dept:"ce", y:2025, t:"Evaluation of Pavement Performance of Recycled Asphalt Mixtures with Waste Corn Oil Additive"},
+  {n:"Taewoon Ha", d:"msc", dept:"ce", y:2025, t:"Application of the Diaphragm Wall Method to Prevent Earth Retaining Collapse in Soft Ground near Coasts and Rivers"},
+  {n:"Seokmin Lee", d:"msc", dept:"ce", y:2025, t:"Improvement of Road Pavement Maintenance Considering Pavement Condition and Bearing Capacity"},
+  {n:"Hyeongryeol Choi", d:"msc", dept:"ce", y:2025, t:"A Study on Estimating the Number of Truck Parking Spaces at Expressway Rest Areas"},
+  {n:"Guiwon Seo", d:"msc", dept:"ce", y:2025, t:"Problem Analysis and Improvement through Load Testing Considering Site Characteristics of PHC Pile Construction"},
+  {n:"Sang-Il Seo", d:"phd", dept:"ce", y:2017, t:"In-Situ Self-Calibration of Non-Metric Cameras for Large-Scale Digital Plotting"},
+  {n:"Hyunchol Koo", d:"msc", dept:"ce", y:2015, t:"Relationship between Multi-centric Structure and Land Price along the Subway Line: Focused on Seoul"},
+  {n:"Beomgyu Kim", d:"msc", dept:"ce", y:2015, t:"Analysis of Hydrofluoric Acid Affected Areas Using Aerial Near-Infrared Imagery"},
+
+  // Construction Safety
+  {n:"Suchan Oh", d:"phd", dept:"cs", y:2026, t:"Design and Empirical Effectiveness Analysis of the Safety Supervisor System: Focusing on the Integration of Titles and Duties of Construction Managers"},
+  {n:"Changnam Lee", d:"phd", dept:"cs", y:2025, t:"A Study on Promoting Construction Site Safety Management Using Smart Equipment (Drones and AIoT)"},
   {n:"Seunghwan Seol", d:"phd", dept:"cs", y:2024, t:"Analysis of Ground Reinforcement Grouting Characteristics for Preventing Slope Construction Safety Accidents"},
   {n:"Kyungsik Jeon", d:"phd", dept:"cs", y:2022, t:"A Study on the Development of a Visual Inspection Support System for Efficient Facility Safety Inspection"},
   {n:"Jintae Kim", d:"phd", dept:"cs", y:2022, t:"Development of Safety Inspection Evaluation Indicators Based on the Safety and Health Management System at Construction Sites"},
   {n:"Pildo Kim", d:"phd", dept:"cs", y:2021, t:"Effects of Ground Connection Passages on User Evacuation Safety during Fires in Underpasses"},
   {n:"Kyungsoo Kim", d:"phd", dept:"cs", y:2021, t:"A Study on the Application of Emotional Safety Education Programs for Accident Prevention at Construction Sites"},
-  {n:"Sang-Il Seo", d:"phd", dept:"ce", y:2017, t:"In-Situ Self-Calibration of Non-Metric Cameras for Large-Scale Digital Plotting"},
-  {n:"Hyunchol Koo", d:"msc", dept:"ce", y:2015, t:"Relationship between Multi-centric Structure and Land Price along the Subway Line: Focused on Seoul"},
-  {n:"Beomgyu Kim", d:"msc", dept:"ce", y:2015, t:"Analysis of Hydrofluoric Acid Affected Areas Using Aerial Near-Infrared Imagery"}
+
+  // Geoinformation Engineering
+  {n:"Haejong Choi", d:"msc", dept:"gi", y:2014, t:"A Study on Coastline Land Cover Classification Using Hyperspectral Imagery"},
+  {n:"Kyungwon Lee", d:"msc", dept:"gi", y:2014, t:"Considerations for Improving the Production of Detailed Land Cover Maps"},
+  {n:"Seunghyun Kim", d:"msc", dept:"gi", y:2014, t:"Improving the Classification Accuracy of Aerial Hyperspectral Imagery Using PCA"},
+  {n:"Jidong Han", d:"msc", dept:"gi", y:2014, t:"Optimization of Photo Control Points Using GPS/INS"},
+  {n:"Yuseok Lee", d:"msc", dept:"gi", y:2014, t:"Effective Application of BIM to Plant Civil Engineering Design"},
+  {n:"Seongwon Choi", d:"msc", dept:"gi", y:2014, t:"A Study on Network RTK Techniques for Improving Public Surveying Work Regulations"},
+  {n:"Janghan Yoon", d:"msc", dept:"gi", y:2013, t:"Geoid Model Analysis for Vertical Datum Determination in Island Regions Using GNSS/Leveling"},
+  {n:"Wooyoung Lee", d:"msc", dept:"gi", y:2013, t:"Comparison of Accuracy According to GPS Network Configuration"},
+  {n:"Jaewook Lim", d:"msc", dept:"gi", y:2013, t:"A Study on the Accuracy Verification of FKP-GPS"},
+  {n:"Sangwoo Lee", d:"msc", dept:"gi", y:2013, t:"A Study on Methods to Minimize Air Turbulence Effects on ADS80 Imagery"},
+  {n:"Yanghee An", d:"msc", dept:"gi", y:2013, t:"Quality Improvement of 3D Visualization Imagery for Steep Terrain"},
+  {n:"Hanjun Choi", d:"msc", dept:"gi", y:2013, t:"A Study on Site Calibration for Network RTK Surveying"},
+  {n:"Jeongpil Son", d:"msc", dept:"gi", y:2013, t:"Change Analysis of Bukhan River Channel Topography Using Satellite Imagery"},
+  {n:"Jisun Kim", d:"msc", dept:"gi", y:2011, t:"A Study on the Utilization and Maintenance of Seamless Digital Topographic Maps"},
+  {n:"Sunhee Lee", d:"msc", dept:"gi", y:2011, t:"Production and Accuracy Improvement of Digital Surface Data through Image Enhancement"},
+  {n:"Sangjun Lee", d:"msc", dept:"gi", y:2011, t:"A Study on 3D DEM Editing Using LiDAR and Digital Maps"},
+  {n:"Jaeyeol Song", d:"msc", dept:"gi", y:2011, t:"Building Layer Production for Large-Scale Digital Maps Using Multi-directional Oblique Imagery"},
+  {n:"Dohyung Kim", d:"msc", dept:"gi", y:2011, t:"Deformation Analysis of the Korean Geodetic Reference Frame Caused by the Tohoku-oki Earthquake in Japan"},
+  {n:"Haejin Choi", d:"msc", dept:"gi", y:2010, t:"A Study on the Correlation between Near-Infrared Digital Aerial Photographs and LiDAR Data"},
+  {n:"Pilseok Lee", d:"msc", dept:"gi", y:2010, t:"Flood Risk Map Production and Utilization Using Orthophotos and Virtual Reality"},
+  {n:"Dongwon Yoo", d:"msc", dept:"gi", y:2010, t:"Photo Control Point Surveying in Forest Areas Using Large-Scale Digital Aerial Imagery"},
+  {n:"Sanghoon Lee", d:"msc", dept:"gi", y:2009, t:"A Study on the Accuracy of LiDAR Surveying in Forest Areas"},
+  {n:"Kyungseop Lee", d:"msc", dept:"gi", y:2009, t:"A Study on the Utilization of Airborne Laser Surveying Data for 3D Cadastre"},
+  {n:"Sungu Yoon", d:"msc", dept:"gi", y:2009, t:"Improving Road Name Address Maintenance Using the Frequent Update System for Digital Topographic Maps"},
+  {n:"Youngbae Kim", d:"msc", dept:"gi", y:2008, t:"Development of a System for Calculating and Presenting Pollutant Loads Using GIS Data"},
+  {n:"Sangcheol Noh", d:"msc", dept:"gi", y:2008, t:"A Study on Logistics Management Using GIS/GPS"},
+  {n:"Seokjin Yoon", d:"msc", dept:"gi", y:2008, t:"A Study on Accuracy Comparison Following World Geodetic System Transformation"},
+  {n:"Heejung Kim", d:"msc", dept:"gi", y:2007, t:"A Study on the Sewer GIS Database Construction Process and Error Types"}
 ];
 
 (function(){
-  var tbody = document.getElementById('gradTableBody');
-  var buttons = document.querySelectorAll('#gradFilterBar button');
+  var groups = [
+    {dept:'ce', body:'bodyCe', count:'countCe'},
+    {dept:'cs', body:'bodyCs', count:'countCs'},
+    {dept:'gi', body:'bodyGi', count:'countGi'}
+  ];
 
-  function degLabel(d){ return d === 'phd' ? {cls:'phd', text:'Ph.D.'} : {cls:'msc', text:'M.S.'}; }
-  function deptLabel(dept){ return dept === 'cs' ? 'Construction Safety' : 'Civil Engineering'; }
-
-  function render(filter){
-    var sorted = gradData.slice().sort(function(a,b){ return b.y - a.y; });
-    var filtered = filter === 'all' ? sorted : sorted.filter(function(g){ return g.dept === filter; });
-    tbody.innerHTML = filtered.map(function(g){
-      var deg = degLabel(g.d);
-      return '<tr><td>' + g.y + '</td><td>' + g.n + '</td><td><span class="deg-badge ' + deg.cls + '">' + deg.text + '</span></td><td>' + deptLabel(g.dept) + '</td><td>' + g.t + '</td></tr>';
-    }).join('');
-  }
-
-  function initCounts(){
-    var counts = {all:0, ce:0, cs:0};
-    gradData.forEach(function(g){ counts.all++; counts[g.dept]++; });
-    buttons.forEach(function(btn){
-      var key = btn.getAttribute('data-filter');
-      var label = btn.getAttribute('data-label');
-      btn.innerHTML = label + ' <span style="opacity:.6;">(' + counts[key] + ')</span>';
-    });
-  }
-
-  buttons.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      buttons.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      render(btn.getAttribute('data-filter'));
-    });
+  groups.forEach(function(g){
+    var rows = gradData.filter(function(x){ return x.dept === g.dept; })
+                       .sort(function(a,b){ return b.y - a.y; });
+    var tbody = document.getElementById(g.body);
+    if (tbody) {
+      tbody.innerHTML = rows.map(function(x){
+        var deg = x.d === 'phd' ? {cls:'phd', text:'Ph.D.'} : {cls:'msc', text:'M.S.'};
+        return '<tr><td>' + x.y + '</td><td>' + x.n +
+               '</td><td><span class="deg-badge ' + deg.cls + '">' + deg.text + '</span></td><td>' + x.t + '</td></tr>';
+      }).join('');
+    }
+    var cnt = document.getElementById(g.count);
+    if (cnt) cnt.textContent = rows.length;
   });
-
-  initCounts();
-  render('all');
 })();
 </script>
 <script src="assets/embed.js"></script>

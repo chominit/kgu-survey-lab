@@ -276,3 +276,16 @@ table.grad-table td:first-child{color:var(--faint);font-variant-numeric:tabular-
 .embedded .hero,
 .embedded .site-footer{display:none;}
 .embedded main{padding-top:8px;}
+
+/* ---- Alumni theses grouped by field ---- */
+.grad-group{margin-bottom:38px;}
+.grad-group:last-child{margin-bottom:0;}
+.grad-group-title{
+  font-size:.95rem;font-weight:600;letter-spacing:.02em;
+  margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.grad-count{
+  font-weight:400;color:var(--muted);margin-left:8px;font-size:.88rem;
+}
+.grad-count::before{content:"(";}
+.grad-count::after{content:")";}
