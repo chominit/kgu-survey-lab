@@ -127,7 +127,7 @@
         <div class="card member-card">
           <h3>Seongmin Lee</h3>
           <p class="member-role">Undergraduate researcher<br>Full-time<br>Smart City Engineering</p>
-          <p>ROS2-based robotics</p>
+          <p>Image-based detection and object extraction</p>
         </div>
       </div>
     </section>
@@ -177,7 +177,7 @@
 <script>
 var gradData = [
   // Civil Engineering
-  {n:"Yoo-Mi Moon", d:"phd", dept:"ce", y:2026, t:"—", note:"Visiting Professor, Department of Construction Safety, Kyonggi University"},
+  {n:"Yoo-Mi Moon", d:"phd", dept:"ce", y:2026, t:"온톨로지 기반의 상하수도 공사 현장 실시간 위험추론 및 지능형 안전 모니터링 시스템 구축", thesisUrl:"https://www.riss.kr/search/detail/DetailView.do?p_mat_type=be54d9b8bc7cdb09&control_no=03943da09ddaed83ffe0bdc3ef48d419", note:"Visiting Professor, Department of Construction Safety, Kyonggi University"},
   {n:"Jeongseok Park", d:"msc", dept:"ce", y:2026, t:"Verification of Underground Safety Assessment Compared with Urban Borehole and In-Situ Test Results"},
   {n:"Uijong Lee", d:"msc", dept:"ce", y:2026, t:"Performance Evaluation of a Triple-Watertight Joint Method for Utility Tunnels"},
   {n:"Seungjin Jeong", d:"msc", dept:"ce", y:2025, t:"Proposal of an Optimal Path Loss Exponent for Improving Wi-Fi-Based Indoor Positioning Accuracy"},
@@ -245,8 +245,9 @@ var gradData = [
       tbody.innerHTML = rows.map(function(x){
         var deg = x.d === 'phd' ? {cls:'phd', text:'Ph.D.'} : {cls:'msc', text:'M.S.'};
         var note = x.note ? '<span class="grad-note">' + x.note + '</span>' : '';
+        var title = x.thesisUrl ? '<a href="' + x.thesisUrl + '" target="_blank" rel="noopener" lang="ko">' + x.t + '</a>' : x.t;
         return '<tr><td>' + x.y + '</td><td>' + x.n +
-               '</td><td><span class="deg-badge ' + deg.cls + '">' + deg.text + '</span></td><td>' + x.t + note + '</td></tr>';
+               '</td><td><span class="deg-badge ' + deg.cls + '">' + deg.text + '</span></td><td>' + title + note + '</td></tr>';
       }).join('');
     }
     var cnt = document.getElementById(g.count);
