@@ -177,6 +177,8 @@ p.section-desc{color:var(--muted);margin:0 0 28px;font-size:.92rem;}
 }
 .project-list li > span:first-child{flex:1;}
 .project-detail{flex:0 0 30%;text-align:right;}
+.project-period{display:block;margin-top:2px;}
+.project-detail time,time.project-detail{font-variant-numeric:tabular-nums;}
 @media(max-width:640px){
   .research-topic{grid-template-columns:1fr;gap:8px;}
   .completed-research li,.project-list li{flex-direction:column;}
