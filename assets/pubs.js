@@ -2,12 +2,15 @@
    index.html(통계 숫자) · publications.html(필터+목록+연도차트)에서 공용 사용 */
 
 var publicationsData = [
+  {y:2026, t:"Linear feature enhanced point cloud generation and extraction via photogrammetry and deep learning", a:"Jungmin Cho, <b>Byoungkil Lee</b>", j:"KSCE Journal of Civil Engineering, 30(11), 100715", doi:"https://doi.org/10.1016/j.kscej.2026.100715", cat:"intl"},
   {y:2026, t:"Optimal ground control point layout for UAV photogrammetry in high precision 3D mapping", a:"Jung Min Cho, Seungjin Jeong, <b>Byoungkil Lee</b>", j:"Measurement, 257, 118343", doi:"https://doi.org/10.1016/j.measurement.2025.118343", cat:"intl"},
+  {y:2026, t:"LDA와 LLM 기반 하이브리드 텍스트 마이닝을 활용한 여성 건설근로자 사고 메커니즘 분석", a:"김인권, <b>이병길</b>, 김승욱", j:"한국산학기술학회논문지, 27(7), 955–965", doi:"https://doi.org/10.5762/KAIS.2026.27.7.955", cat:"dom", lang:"ko"},
+  {y:2026, t:"관리자의 안전 장구 착용이 소규모 건설현장 근로자의 안전문화 인식에 미치는 상징적·심리적 영향: FGI 기반 정성적 접근", a:"나인규, <b>이병길</b>, 김준영", j:"한국산학기술학회논문지, 27(2), 887–897", doi:"https://doi.org/10.5762/KAIS.2026.27.2.887", cat:"dom", lang:"ko"},
   {y:2025, t:"Real-time indoor localization and safety applications using UWB in construction", a:"Jung Min Cho, Seungjin Jeong, Ju-Yong Kim, Gwang-Hee Kim, Jisun Lee, <b>Byoungkil Lee</b>", j:"KSCE Journal of Civil Engineering, 29(8), 100164", doi:"https://doi.org/10.1016/j.kscej.2025.100164", cat:"intl"},
   {y:2024, t:"Erratum to: A Study on Anchor Placement and 3D Positioning Algorithm for UWB Application in Small Sites", a:"Jung Min Cho, Seungjin Jeong, <b>Byoungkil Lee</b>", j:"KSCE Journal of Civil Engineering, 28(12), 6023-6025", doi:"https://doi.org/10.1007/s12205-024-7107-5", cat:"intl", note:"Erratum"},
   {y:2024, t:"A Study on Anchor Placement and 3D Positioning Algorithm for UWB Application in Small Sites", a:"Jung Min Cho, Seungjin Jeong, <b>Byoungkil Lee</b>", j:"KSCE Journal of Civil Engineering, 28(10), 4575-4587", doi:"https://doi.org/10.1007/s12205-024-2107-z", cat:"intl"},
   {y:2025, t:"Implementation of Integrated Smart Construction Monitoring System Based on Point Cloud Data and IoT Technique", a:"Ju-Yong Kim, Suhyun Kang, Jung Min Cho, Seungjin Jeong, Sanghee Kim, Youngje Sung, <b>Byoungkil Lee</b>, Gwang-Hee Kim", j:"Sensors, 25(13), 3997", doi:"https://doi.org/10.3390/s25133997", cat:"intl"},
-  {y:2025, t:"Suggest a combination of multi-frequency WiFi bands for ranging indoor positioning", a:"Seungjin Jeong, Jung Min Cho, <b>Byoungkil Lee</b>", j:"J. KSGPC, 43(3), 341-351", doi:"https://doi.org/10.7848/ksgpc.2025.43.3.341", cat:"intl"},
+  {y:2025, t:"실내측위를 위한 거리 측정에 적합한 다중주파수 WiFi 밴드 조합 제안", a:"정승진, 조정민, <b>이병길</b>", j:"한국측량학회지, 43(3), 341–351", doi:"https://doi.org/10.7848/ksgpc.2025.43.3.341", cat:"dom", lang:"ko"},
   {y:2025, t:"Generate point clouds with detected object information using YOLOv8s Seg model and RTK UAV photogrammetry", a:"Jung Min Cho, Seungjin Jeong, Jong-Seok Lee, Tae-Hoon Kim, Yoomi Moon, <b>Byoungkil Lee</b>", j:"J. KSGPC, 43(2), 283-293", doi:"https://doi.org/10.7848/ksgpc.2025.43.2.283", cat:"intl"},
   {y:2023, t:"Using a Teachable Machine for Detecting of Underground Facilities in Ground Penetrating Radar", a:"Su Min Jang, <b>Byoungkil Lee</b>", j:"J. KSGPC, 41(4), 265-271", doi:"http://dx.doi.org/10.7848/ksgpc.2023.41.4.265", cat:"intl"},
   {y:2022, t:"A Comparison of 3D MAPPING Data Validity by UAV Flight Path", a:"Yong-Seung Shin, Kyungsik Jeon, <b>Byoungkil Lee</b>", j:"J. Korea Academia-Industrial cooperation Society, 23(6), 117-124", doi:"https://doi.org/10.5762/kais.2022.23.6.117", cat:"dom"},
@@ -48,7 +51,7 @@ var publicationsData = [
   {y:2020, t:"A study on the optimal shooting conditions of UAV for 3D production and orthophoto generation", a:"Jungmin Cho, Jongseok Lee, <b>Byoungkil Lee</b>", j:"J. KSGPC", doi:null, cat:"intl"},
   {y:2021, t:"A Study on the Displacement Measurement of the Slope using Network RTK UAV", a:"Jungmin Cho, Jongseok Lee, Jaewoo Yang, <b>Byoungkil Lee</b>", j:"J. Korean Society of Hazard Mitigation", doi:null, cat:"dom"},
   {y:2025, t:"Effects of Introducing the Safety Supervisor System on the Reduction of Accidents and Inspection Findings: Focusing on Mid-sized Construction Company D", a:"Byoungkil Lee and 2 others", j:"Journal of Safety Culture, 44", doi:null, cat:"dom"},
-  {y:2025, t:"A Study on the Titles and Job Integration of Construction Site Work Supervisors to Improve Safety Work Efficiency", a:"Byoungkil Lee and 2 others", j:"Journal of Safety Culture, 44", doi:null, cat:"dom"},
+  {y:2025, t:"안전업무 효율성 제고를 위한 건설현장 공사담당자 명칭, 직무통합 적용방안 연구", a:"오수찬, <b>이병길</b>, 안승용", j:"안전문화연구, 44, 91–105", doi:"https://doi.org/10.52902/kjsc.2025.44.91", cat:"dom", lang:"ko"},
   {y:2023, t:"A Study on Pothole Detection Using Pre-trained Deep Learning Models Based on UAV Imagery", a:"Suho Cho, Minseok Kim, Jungmin Cho, Seungjin Jeong, <b>Byoungkil Lee</b>", j:"KSCE Annual Conference", doi:null, cat:"conf"},
   {y:2023, t:"Estimation of Soil Properties in Incheon Metropolitan City Using Standard Penetration Test Public Data", a:"Minseok Kim, Suho Cho, Jungmin Cho, Seungjin Jeong, <b>Byoungkil Lee</b>", j:"KSCE Annual Conference", doi:null, cat:"conf"},
   {y:2022, t:"Accuracy Evaluation of Aerial Triangulation for UAV with Interrupted RTK Signal", a:"Minseok Kim, Jungmin Cho, <b>Byoungkil Lee</b>", j:"KSCE Annual Conference", doi:null, cat:"conf"},
@@ -78,7 +81,8 @@ var publicationsData = [
       var num = n - idx;
       var noteHtml = p.note ? ' [' + p.note + ']' : '';
       var doiHtml = p.doi ? ' <a href="' + p.doi + '" target="_blank" rel="noopener">' + p.doi + '</a>' : '';
-      return '<li class="cite-item"><span class="cite-num">' + pad2(num) + '.</span> ' +
+      var langAttr = p.lang ? ' lang="' + p.lang + '"' : '';
+      return '<li class="cite-item"' + langAttr + '><span class="cite-num">' + pad2(num) + '.</span> ' +
         p.a + ' (' + p.y + ') ' + p.t + noteHtml + ', <em>' + p.j + '</em>.' + doiHtml + '</li>';
     }).join('');
     el.innerHTML = html;
