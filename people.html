@@ -110,7 +110,7 @@
       <div class="grid grid-3">
         <div class="card member-card">
           <h3>Geon Baek</h3>
-          <p class="member-role">M.S. student, since 2025.03<br>Part-time</p>
+          <p class="member-role">M.S. Candidate<br>Since 2025.03 · Part-time</p>
           <p>UAV LiDAR</p>
         </div>
       </div>
@@ -119,7 +119,7 @@
     <section class="page-section">
       <h3 class="subhead">Undergraduate Researchers</h3>
       <div class="grid grid-3">
-        <div class="card member-card">
+        <div class="card member-card" id="naYeonCurrent">
           <h3>Na Yeon Kim</h3>
           <p class="member-role">Undergraduate researcher<br>Full-time</p>
           <p>Refinement of training-data labeling</p>
@@ -134,6 +134,16 @@
 
     <section class="page-section">
       <h3 class="subhead">Alumni</h3>
+      <div id="naYeonAlumni" hidden>
+        <h4 class="grad-group-title">Former Undergraduate Researchers</h4>
+        <div class="grid grid-3">
+          <div class="card member-card">
+            <h3>Na Yeon Kim</h3>
+            <p class="member-role">Former undergraduate researcher</p>
+            <p>Refinement of training-data labeling</p>
+          </div>
+        </div>
+      </div>
       <p class="lead-text" style="margin-bottom:26px;">Graduates who completed their theses under Prof. Byoungkil Lee at Kyonggi University, grouped by field.</p>
 
       <div class="grad-group">
@@ -175,6 +185,11 @@
 </footer>
 
 <script>
+// The membership change takes effect at midnight in Korea on 31 December 2026.
+if (Date.now() >= Date.parse('2026-12-31T00:00:00+09:00')) {
+  document.getElementById('naYeonCurrent').remove();
+  document.getElementById('naYeonAlumni').hidden = false;
+}
 var gradData = [
   // Civil Engineering
   {n:"Yoo-Mi Moon", d:"phd", dept:"ce", y:2026, t:"온톨로지 기반의 상하수도 공사 현장 실시간 위험추론 및 지능형 안전 모니터링 시스템 구축", rissId:"03943da09ddaed83ffe0bdc3ef48d419", note:"Visiting Professor, Department of Construction Safety, Kyonggi University"},
