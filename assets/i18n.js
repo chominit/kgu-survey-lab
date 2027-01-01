@@ -2,6 +2,13 @@
 (function () {
   'use strict';
   var ko = {
+    "Patent review is in progress at the university.":"교내 특허 심의 진행 중.",
+    "2025 JCR · JIF 4.0 · Q2 · JIF percentile 71.0% (Instruments & Instrumentation)":"2025 JCR · JIF 4.0 · Q2 · JIF 백분위 71.0% (계측기기)",
+    "2024 JCR · JIF 7.5 · Q1 · JIF percentile 93.9% (Operations Research & Management Science)":"2024 JCR · JIF 7.5 · Q1 · JIF 백분위 93.9% (운영연구 및 경영과학)",
+    "2023 JCR · JIF 4.4 · Q1 · JIF percentile 78.6% (Remote Sensing)":"2023 JCR · JIF 4.4 · Q1 · JIF 백분위 78.6% (원격탐사)",
+    "2025 JCR · JIF 2.4 · Q3 · JIF percentile 48.2% (Engineering, Civil)":"2025 JCR · JIF 2.4 · Q3 · JIF 백분위 48.2% (토목공학)",
+    "2025 JCR · JIF 6.1 · Q1 · JIF percentile 89.7% (Engineering, Multidisciplinary)":"2025 JCR · JIF 6.1 · Q1 · JIF 백분위 89.7% (다학제 공학)",
+    "online in 2025":"2025년 온라인 공개",
     "Application number pending verification.":"출원번호 확인 중.",
     "Response and amendment submitted 24 Dec 2026.":"2026.12.24 의견서 및 보정서 제출.",
     "Three patent applications filed on a quadruped robot sensing hoof, bridge stiffness estimation, and robotic tap-sounding inspection.":"사족보행 로봇 센싱 발굽, 교량 휨강성 추정, 로봇 타음검사 관련 특허 3건 출원.",
