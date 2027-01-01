@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var ko = {
+    "2024 JCR · JIF 2.0 · Q3 · JIF percentile 45.9% (Engineering, Civil)":"2024 JCR · JIF 2.0 · Q3 · JIF 백분위 45.9% (토목공학)",
     "Patent review is in progress at the university.":"교내 특허 심의 진행 중.",
     "2025 JCR · JIF 4.0 · Q2 · JIF percentile 71.0% (Instruments & Instrumentation)":"2025 JCR · JIF 4.0 · Q2 · JIF 백분위 71.0% (계측기기)",
     "2024 JCR · JIF 7.5 · Q1 · JIF percentile 93.9% (Operations Research & Management Science)":"2024 JCR · JIF 7.5 · Q1 · JIF 백분위 93.9% (운영연구 및 경영과학)",
