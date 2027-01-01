@@ -243,6 +243,7 @@ p.section-desc{color:var(--muted);margin:0 0 28px;font-size:.92rem;}
 .cite-num{font-weight:600;color:var(--ink);margin-right:3px;font-variant-numeric:tabular-nums;}
 .cite-item em{font-style:italic;color:var(--muted);}
 .cite-item a{word-break:break-all;}
+.publication-metric{display:inline-block;font-size:.82rem;color:var(--muted);margin-left:.35em;text-indent:0;}
 
 /* ── Patents ──────────────────────────────── */
 .patent-card h3{margin:0 0 8px;font-size:.94rem;font-weight:600;line-height:1.55;}

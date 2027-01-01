@@ -72,6 +72,21 @@ var publicationsData = [
 (function(){
   function pad2(n){ return n < 10 ? '0' + n : String(n); }
 
+  // JIF percentiles use the journal category and publication year. Historical
+  // rank-derived values are identified as such; unverified years are omitted.
+  var jcrByDoi = {
+    'https://doi.org/10.1016/j.kscej.2025.100164': {year:2025, text:'2025 JCR · Q3 · JIF percentile 48.2% (Engineering, Civil)'},
+    'https://doi.org/10.1007/s12205-024-7107-5': {year:2024, text:'2024 JCR · Q3 · JIF percentile 45.9% (Engineering, Civil)'},
+    'https://doi.org/10.1007/s12205-024-2107-z': {year:2024, text:'2024 JCR · Q3 · JIF percentile 45.9% (Engineering, Civil)'},
+    'https://doi.org/10.1016/j.eswa.2024.124808': {year:2024, text:'2024 JCR · Q1 · JIF percentile 93.9% (Operations Research & Management Science)'},
+    'https://doi.org/10.3390/s25133997': {year:2025, text:'2025 JCR · Q2 · JIF percentile 71.0% (Instruments & Instrumentation)'},
+    'https://doi.org/10.3390/drones7040265': {year:2023, text:'2023 JCR · Q1 · JIF percentile 78.6% (Remote Sensing)'},
+    'https://doi.org/10.3390/su12198275': {year:2020, text:'2020 JCR · Q2 · JIF percentile 54.93% (Environmental Sciences)'},
+    // Calculated from category ranks 87/139 and 93/126, respectively.
+    'https://doi.org/10.1007/s12205-021-1374-1': {year:2022, text:'2022 JCR · Q3 · JIF percentile 37.77% (Engineering, Civil; calculated from rank)'},
+    'https://doi.org/10.1007/s12205-013-0402-1': {year:2015, text:'2015 JCR · Q3 · JIF percentile 26.59% (Engineering, Civil; calculated from rank)'}
+  };
+
   function renderCiteList(elId, cat){
     var el = document.getElementById(elId);
     if (!el) return;
@@ -82,9 +97,11 @@ var publicationsData = [
       var num = n - idx;
       var noteHtml = p.note ? ' [' + p.note + ']' : '';
       var doiHtml = p.doi ? ' <a href="' + p.doi + '" target="_blank" rel="noopener">' + p.doi + '</a>' : '';
+      var metric = jcrByDoi[p.doi];
+      var metricHtml = metric && metric.year === p.y ? ' <span class="publication-metric">' + metric.text.replace(/&/g, '&amp;') + '</span>' : '';
       var langAttr = p.lang ? ' lang="' + p.lang + '"' : '';
       return '<li class="cite-item"' + langAttr + '><span class="cite-num">' + pad2(num) + '.</span> ' +
-        p.a + ' (' + p.y + ') ' + p.t + noteHtml + ', <em>' + p.j + '</em>.' + doiHtml + '</li>';
+        p.a + ' (' + p.y + ') ' + p.t + noteHtml + ', <em>' + p.j + '</em>.' + doiHtml + metricHtml + '</li>';
     }).join('');
     el.innerHTML = html;
   }
