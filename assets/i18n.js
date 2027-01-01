@@ -2,6 +2,23 @@
 (function () {
   'use strict';
   var ko = {
+    "Application number pending verification.":"출원번호 확인 중.",
+    "Response and amendment submitted 24 Dec 2026.":"2026.12.24 의견서 및 보정서 제출.",
+    "Three patent applications filed on a quadruped robot sensing hoof, bridge stiffness estimation, and robotic tap-sounding inspection.":"사족보행 로봇 센싱 발굽, 교량 휨강성 추정, 로봇 타음검사 관련 특허 3건 출원.",
+    "Full Professor":"정교수",
+    "GIS-based shade-map analysis":"GIS 기반 그늘지도 분석",
+    "20 completed project entries, including 14 commissioned daylight analyses.":"완료 과제 20개 항목 (일조 분석 수탁 연구 14건 포함).",
+    "Application No. [redacted]; registration No. [redacted].":"출원번호 [redacted]; 등록번호 [redacted].",
+    "Application No. [redacted].":"출원번호 [redacted].",
+    "Application No. [redacted].":"출원번호 [redacted].",
+    "Application No. [redacted].":"출원번호 [redacted].",
+    "Apparatus and Method for Extracting Three-Dimensional Objects Based on Forward and Backward Projection Using Optical Images and Camera Parameters. Korean application filed 21 Apr 2026.":"광학영상 및 카메라 파라미터를 이용한 정·역방향 투영 기반 3차원 객체 추출 장치 및 방법. 출원일 2026.04.21.",
+    "ROS-Based Automated Rebar Tying and Tie-Wire Quality Inspection System and Method.":"ROS 기반 자동 철근 결속 및 결속선 품질 검토 시스템 및 방법.",
+    "Application Nos. [redacted] (20 Nov 2025) and [redacted] (21 Nov 2024).":"출원번호 [redacted] (2025.11.20), [redacted] (2024.11.21).",
+    "Selected publication:":"관련 논문:",
+    "Paper published:":"논문 게재:",
+    "2025 JCR: JIF 4.0 · Q2 · top 29.0% (Instruments & Instrumentation)":"2025 JCR: JIF 4.0 · Q2 · 상위 29.0% (계측기기 분야)",
+    "KSCE Annual Conference paper: UWB–ROS2 SLAM robot for infrastructure inspection and digital twin linkage.":"대한토목학회 학술대회 논문: UWB–ROS2 SLAM 로봇 기반 시설물 점검 및 디지털 트윈 연계.",
     'Surveying & Geospatial Information Lab':'측량 및 공간정보 연구실',
     'Surveying & Geospatial Information Laboratory':'측량 및 공간정보 연구실',
     'Kyonggi University':'경기대학교',
@@ -175,7 +192,13 @@
     controls.setAttribute('role', 'group');
     controls.setAttribute('aria-label', 'Language / 언어');
     controls.innerHTML = '<span>Language / 언어</span><button type="button" data-language="ko" lang="ko">한국어</button><button type="button" data-language="en" lang="en">English</button>';
-    content.insertBefore(controls, content.firstChild);
+    var header = document.querySelector(".header-inner");
+    if (header && !document.documentElement.classList.contains("embedded")) {
+      controls.classList.add("header-language");
+      header.appendChild(controls);
+    } else {
+      content.insertBefore(controls, content.firstChild);
+    }
     controls.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-language]');
       if (button) apply(button.getAttribute('data-language'));
