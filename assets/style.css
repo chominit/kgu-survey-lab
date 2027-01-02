@@ -304,6 +304,7 @@ table.grad-table td:first-child{color:var(--faint);font-variant-numeric:tabular-
 .embedded .site-header,
 .embedded .hero,
 .embedded .site-footer{display:none;}
+.embedded .home-visual{display:none;}
 .embedded main{padding-top:8px;}
 
 /* ---- Alumni theses grouped by field ---- */
