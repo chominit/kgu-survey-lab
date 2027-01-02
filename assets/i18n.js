@@ -173,6 +173,7 @@
   try { saved = localStorage.getItem('kgu-lab-language') || 'en'; } catch (e) {}
   var requestedLanguage = new URLSearchParams(location.search).get('lang');
   if (requestedLanguage === 'ko' || requestedLanguage === 'en') saved = requestedLanguage;
+  else if (document.documentElement.classList.contains('embedded')) saved = 'en';
   var original = new WeakMap();
   var controls;
 
@@ -218,7 +219,7 @@
       header.appendChild(controls);
     } else {
       content.insertBefore(controls, content.firstChild);
-      if (requestedLanguage === 'ko' || requestedLanguage === 'en') controls.hidden = true;
+      if (document.documentElement.classList.contains('embedded')) controls.hidden = true;
     }
     controls.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-language]');
