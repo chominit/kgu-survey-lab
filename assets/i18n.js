@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var ko = {
+    "Patent Applications in Preparation":"출원 준비 중인 특허",
+    "5 applications in preparation.":"출원 준비 중인 특허 5건",
     "We study surveying and geospatial technologies for construction sites and infrastructure.":"측량과 공간정보를 바탕으로 건설현장과 시설물 관리에 필요한 기술을 연구합니다.",
     "Program Director, Department of Construction Safety":"건설안전학과 주임교수",
     "Served as the 22nd President of the Korean Society of Surveying, Geodesy, Photogrammetry and Cartography (2022–2023)":"제22대 한국측량학회 회장 역임 (2022–2023)",
