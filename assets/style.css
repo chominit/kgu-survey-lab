@@ -64,6 +64,7 @@ nav.site-nav a:hover{color:var(--ink);border-bottom-color:var(--line-mid);}
   background-size:cover;background-position:center;background-repeat:no-repeat;
 }
 .hero-lg .hero-inner{max-width:720px;}
+.hero-lg{background-image:linear-gradient(rgba(7,18,31,.55),rgba(7,18,31,.55)),url('research/banner.jpg');}
 .hero-lg .hero-en{
   font-family:var(--serif);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
   color:rgba(255,255,255,.62);margin:0 0 18px;font-weight:400;
@@ -106,8 +107,6 @@ nav.site-nav a:hover{color:var(--ink);border-bottom-color:var(--line-mid);}
 .page-section{margin-bottom:64px;}
 .page-section:last-child{margin-bottom:0;}
 .lead-text{font-size:1rem;color:var(--ink-soft);max-width:720px;margin:0 0 8px;line-height:1.8;}
-.home-visual{margin:0 0 34px;overflow:hidden;border-radius:3px;background:#0e1b2a;}
-.home-visual img{display:block;width:100%;height:auto;}
 h2.section-title{font-size:1.3rem;font-weight:600;margin:0 0 10px;}
 h3.subhead{
   font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);
@@ -304,7 +303,6 @@ table.grad-table td:first-child{color:var(--faint);font-variant-numeric:tabular-
 .embedded .site-header,
 .embedded .hero,
 .embedded .site-footer{display:none;}
-.embedded .home-visual{display:none;}
 .embedded main{padding-top:8px;}
 
 /* ---- Alumni theses grouped by field ---- */
