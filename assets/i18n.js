@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var ko = {
+    "Non-Contact Multi-Point Displacement Measurement System for Bridge Substructure Using Topographic Displacement and Control Method Thereof.":"기복변위를 이용한 교량 하부 비접촉 다지점 변위 계측 시스템 및 그 제어방법.",
     "System for Displaying 3-Dimensional Model Information Composed of Point Cloud Data Acquired Using 3D Laser Scanning Technology, and Method Thereof.":"3D 레이저 스캐닝 기술을 활용하여 획득한 포인트 클라우드 데이터로 구성된 3차원 모델 정보 출력 시스템 및 동 방법.",
     "Sensing Hoof for a Quadruped Robot and Numerical Analysis-Based Design and Manufacturing Method.":"사족보행 로봇용 센싱 발굽 및 그에 대한 수치해석 기반 설계·제조 방법.",
     "Device and Method for Inverse Estimation of Bridge Effective Flexural Stiffness Using Non-Contact Image-Based Displacement Measurements.":"비접촉 영상계측 변위를 이용한 교량 유효휨강성 역추정 장치 및 방법.",
