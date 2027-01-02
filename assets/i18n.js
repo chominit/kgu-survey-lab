@@ -173,7 +173,7 @@
   try { saved = localStorage.getItem('kgu-lab-language') || 'en'; } catch (e) {}
   var requestedLanguage = new URLSearchParams(location.search).get('lang');
   if (requestedLanguage === 'ko' || requestedLanguage === 'en') saved = requestedLanguage;
-  else if (document.documentElement.classList.contains('embedded')) saved = 'en';
+  else if (new URLSearchParams(location.search).get('embed') === '1') saved = 'en';
   var original = new WeakMap();
   var controls;
 
